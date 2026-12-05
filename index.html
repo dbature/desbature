@@ -1,413 +1,297 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="executive">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta Tags -->
-    <title>Desmond Bature | Data Analyst, Power BI & Machine Learning</title>
-    <meta name="title" content="Desmond Bature | Data Analyst, Power BI & Machine Learning">
-    <meta name="description" content="MSc Data Analytics graduate and Microsoft Certified Power BI Data Analyst with 7 years of experience in business intelligence, machine learning and full-stack data applications.">
+    <title>Desmond Bature | Business Intelligence Analyst</title>
+    <meta name="title" content="Desmond Bature | Business Intelligence Analyst">
+    <meta name="description" content="Business Intelligence Analyst and Data Analytics & Automation Manager at Teach For All. Power BI semantic models, BigQuery and MEL for USAID, FCDO and UNICEF-funded programmes. MSc Data Analytics, Microsoft Certified PL-300.">
     <meta name="author" content="Desmond Bature">
-    <meta name="keywords" content="Data Analyst, Power BI, PL-300, Microsoft Certified, Data Analytics, Machine Learning, Python, DAX, Business Intelligence, Portfolio">
+    <meta name="keywords" content="Business Intelligence Analyst, Monitoring Evaluation and Learning, MEL, Power BI, BigQuery, PL-300, Microsoft Certified, Data Analytics, Machine Learning, Python, DAX, Business Intelligence, Portfolio">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://desbature.vercel.app/">
-    <meta property="og:title" content="Desmond Bature | Data Analyst, Power BI & Machine Learning">
-    <meta property="og:description" content="MSc Data Analytics graduate and Microsoft Certified Power BI Data Analyst with 7 years of experience in business intelligence, machine learning and full-stack data applications.">
+    <meta property="og:title" content="Desmond Bature | Business Intelligence Analyst">
+    <meta property="og:description" content="Business Intelligence Analyst and Data Analytics & Automation Manager at Teach For All. Power BI semantic models, BigQuery and MEL for USAID, FCDO and UNICEF-funded programmes. MSc Data Analytics, Microsoft Certified PL-300.">
+
     <meta property="og:image" content="https://desbature.vercel.app/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Desmond Bature's career report: KPI cards and a career timeline">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://desbature.vercel.app/">
-    <meta property="twitter:title" content="Desmond Bature | Data Analyst, Power BI & Machine Learning">
-    <meta property="twitter:description" content="MSc Data Analytics graduate and Microsoft Certified Power BI Data Analyst with 7 years of experience in business intelligence, machine learning and full-stack data applications.">
     <meta property="twitter:image" content="https://desbature.vercel.app/og-image.png">
+    <meta property="twitter:url" content="https://desbature.vercel.app/">
+    <meta property="twitter:title" content="Desmond Bature | Business Intelligence Analyst">
+    <meta property="twitter:description" content="Business Intelligence Analyst and Data Analytics & Automation Manager at Teach For All. Power BI semantic models, BigQuery and MEL for USAID, FCDO and UNICEF-funded programmes. MSc Data Analytics, Microsoft Certified PL-300.">
 
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="alternate icon" href="favicon.svg">
+    <link rel="stylesheet" href="css/report.css">
 
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Apply the saved theme before first paint so there is no flash -->
+    <script>
+        try {
+            var saved = localStorage.getItem('report-theme');
+            if (saved === 'dark') saved = 'executive';
+            if (saved === 'light') saved = 'classic';
+            if (['executive', 'navy', 'classic'].indexOf(saved) > -1) {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
+        } catch (e) {}
+    </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <h2>Desmond Bature | Portfolio</h2>
+    <div class="app">
+        <!-- App bar -->
+        <header class="appbar">
+            <div class="appbar-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="12" width="4.5" height="9" rx="1" fill="#f2c811" opacity="0.6"></rect>
+                    <rect x="9.75" y="7" width="4.5" height="14" rx="1" fill="#f2c811" opacity="0.8"></rect>
+                    <rect x="16.5" y="3" width="4.5" height="18" rx="1" fill="#f2c811"></rect>
+                </svg>
+                <div class="appbar-title">Desmond Bature <span>— Career Report</span></div>
             </div>
-            <div class="nav-right">
-                <ul class="nav-menu">
-                    <li><a href="#home" class="nav-link">Home</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="projects.html" class="nav-link">All Projects</a></li>
-                    <li><a href="#credentials" class="nav-link">Credentials</a></li>
-                    <li><a href="#skills" class="nav-link">Skills</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
-                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
+
+            <div class="appbar-status" id="refreshStatus" role="status">
+                <div class="refresh-spinner" aria-hidden="true"></div>
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="refreshText">Refreshing data…</span>
+            </div>
+
+            <div class="appbar-actions">
+                <button class="icon-btn filters-toggle" id="filtersToggle" aria-controls="filtersPane" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                    <span class="label">Filters</span>
                 </button>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    <span class="gradient-text">Data Analyst</span> &
-                    <span class="gradient-text">Power BI Developer</span>
-                </h1>
-                <p class="hero-subtitle">MSc Data Analytics graduate and Microsoft Certified Power BI Data Analyst. I turn data into actionable insights through dashboards, machine learning, and statistical analysis, and build the applications that put those insights in front of decision-makers.</p>
-                <div class="hero-buttons">
-                    <a href="projects.html" class="btn btn-primary">Projects</a>
-                    <a href="https://github.com/dbature" target="_blank" class="btn btn-secondary">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="hero-decoration">
-            <div class="circle circle-1"></div>
-            <div class="circle circle-2"></div>
-            <div class="circle circle-3"></div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="lead">
-                        A passionate data professional specializing in business intelligence,
-                        machine learning, and data visualization.
-                    </p>
-                    <p>
-                        I hold a Master's degree in Data Analytics, am a Microsoft Certified Power BI
-                        Data Analyst Associate, and bring 7 years of professional experience. With expertise in PowerBI, Python, and statistical analysis, I transform
-                        complex datasets into clear, actionable insights. My work spans across
-                        various domains including healthcare analytics, workforce optimization,
-                        market analysis, and predictive modeling.
-                    </p>
-                    <p>
-                        I believe in the power of data-driven decision making and strive to create
-                        visualizations and models that tell compelling stories and drive business value.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <circle cx="12" cy="12" r="6"></circle>
-                            <circle cx="12" cy="12" r="2"></circle>
-                        </svg>
-                    </div>
-                    <div class="stat-number" data-target="15">0</div>
-                    <div class="stat-label">Projects Completed</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                        </svg>
-                    </div>
-                    <div class="stat-number" data-target="7">0</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-                        </svg>
-                    </div>
-                    <div class="stat-number" data-target="15">0</div>
-                    <div class="stat-label">Tools & Technologies</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-                            <path d="M4 22h16"></path>
-                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-                        </svg>
-                    </div>
-                    <div class="stat-number">MSc</div>
-                    <div class="stat-label">Data Analytics</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Credentials Section -->
-    <section id="credentials" class="credentials">
-        <div class="container">
-            <h2 class="section-title">Certifications &amp; Education</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="8" r="6"></circle>
-                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
-                        </svg>
-                    </div>
-                    <h3>Microsoft Certified: Power BI Data Analyst Associate</h3>
-                    <p class="credential-issuer">Microsoft &middot; Exam PL-300</p>
-                    <ul>
-                        <li>Data preparation with Power Query</li>
-                        <li>Data modeling and DAX</li>
-                        <li>Report and dashboard design</li>
-                        <li>Workspace management and deployment</li>
-                    </ul>
-                    <a href="https://learn.microsoft.com/api/credentials/share/en-us/DESMONDAMOSBATURE-2888/2D20BEFC3CA24A9E?sharingId" target="_blank" rel="noopener noreferrer" class="project-link credential-link">
-                        Verify Credential
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                    </a>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                        </svg>
-                    </div>
-                    <h3>Master's Degree in Data Analytics</h3>
-                    <p class="credential-issuer">MSc &middot; Data Analytics</p>
-                    <ul>
-                        <li>Predictive modeling and machine learning</li>
-                        <li>Responsible AI and fairness auditing</li>
-                        <li>MLOps: MLflow, Docker, CI/CD</li>
-                        <li>Data governance and privacy</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="20" x2="18" y2="10"></line>
-                            <line x1="12" y1="20" x2="12" y2="4"></line>
-                            <line x1="6" y1="20" x2="6" y2="14"></line>
-                        </svg>
-                    </div>
-                    <h3>Business Intelligence</h3>
-                    <ul>
-                        <li>PowerBI</li>
-                        <li>Power Query</li>
-                        <li>DAX</li>
-                        <li>Data Modeling</li>
-                    </ul>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="16 18 22 12 16 6"></polyline>
-                            <polyline points="8 6 2 12 8 18"></polyline>
-                        </svg>
-                    </div>
-                    <h3>Data Science</h3>
-                    <ul>
-                        <li>Python</li>
-                        <li>Pandas & NumPy</li>
-                        <li>Scikit-learn</li>
-                        <li>Statistical Analysis</li>
-                    </ul>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 8V4H8"></path>
-                            <rect x="8" y="8" width="8" height="8" rx="2"></rect>
-                            <path d="M8 14v2a2 2 0 0 1-2 2H4"></path>
-                            <path d="M16 14v2a2 2 0 0 0 2 2h2"></path>
-                            <path d="M4 10V8a2 2 0 0 1 2-2h2"></path>
-                            <path d="M20 10V8a2 2 0 0 0-2-2h-2"></path>
-                        </svg>
-                    </div>
-                    <h3>Machine Learning</h3>
-                    <ul>
-                        <li>XGBoost &amp; Logistic Regression</li>
-                        <li>Neural Networks (TensorFlow/Keras)</li>
-                        <li>Clustering (K-Means) &amp; PCA</li>
-                        <li>Explainability (SHAP, LIME)</li>
-                        <li>Model Evaluation &amp; Fairness</li>
-                    </ul>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="20" x2="12" y2="10"></line>
-                            <line x1="18" y1="20" x2="18" y2="4"></line>
-                            <line x1="6" y1="20" x2="6" y2="16"></line>
-                            <polyline points="3 8 7 4 11 8"></polyline>
-                        </svg>
-                    </div>
-                    <h3>Data Visualization</h3>
-                    <ul>
-                        <li>Interactive Dashboards</li>
-                        <li>Matplotlib & Seaborn</li>
-                        <li>Report Design</li>
-                        <li>Storytelling with Data</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid" id="projectsGrid">
-                <!-- Projects will be dynamically inserted here -->
-            </div>
-            <div class="pagination" id="pagination">
-                <!-- Pagination buttons will be dynamically inserted here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <h3>Let's Connect</h3>
-                    <p class="contact-text">
-                        Interested in collaborating on a project or have a question? I'd love to hear from you! Fill out the form or reach out through social media.
-                    </p>
-                    <div class="contact-links">
-                        <a href="https://github.com/dbature" target="_blank" class="contact-link">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                            GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/desbature/" target="_blank" class="contact-link">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                            </svg>
-                            LinkedIn
-                        </a>
-                        <a href="mailto:desbature@gmail.com" class="contact-link">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/>
-                            </svg>
-                            Email
-                        </a>
-                    </div>
-                </div>
-                <form id="contactForm" class="contact-form">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="user_name" required placeholder="Your Name">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="user_email" required placeholder="your.email@example.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required placeholder="Your message here..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary submit-btn">
-                        <span class="btn-text">Send Message</span>
-                        <span class="btn-loading" style="display: none;">Sending...</span>
+                <div class="theme-picker">
+                    <button class="icon-btn" id="themeButton" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"></circle><circle cx="17.5" cy="10.5" r="1.5"></circle><circle cx="8.5" cy="7.5" r="1.5"></circle><circle cx="6.5" cy="12.5" r="1.5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16c3.1 0 5.6-2.5 5.6-5.6C21.6 6 17.3 2 12 2z"></path></svg>
+                        <span class="label">Theme</span>
                     </button>
-                    <div id="formMessage" class="form-message"></div>
-                </form>
+                    <div class="theme-menu" id="themeMenu" role="menu" aria-label="Report theme" hidden></div>
+                </div>
+                <a class="icon-btn" href="https://github.com/dbature" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a class="icon-btn" href="https://www.linkedin.com/in/desbature/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                </a>
             </div>
-        </div>
-    </section>
+            <div class="load-progress" id="loadProgress" aria-hidden="true"></div>
+        </header>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-social">
-                    <a href="https://www.linkedin.com/in/desbature/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                    </a>
-                    <a href="https://github.com/dbature" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                    </a>
-                    <a href="mailto:desbature@gmail.com" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/>
-                        </svg>
+        <div class="workspace">
+            <!-- Page navigation -->
+            <nav class="side-nav" id="sideNav" aria-label="Report pages">
+                <div class="nav-head">
+                    <span class="nav-heading">Pages</span>
+                    <button type="button" class="nav-collapse" id="navCollapse" aria-label="Collapse page navigation" aria-expanded="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                    </button>
+                </div>
+                <div class="nav-list" role="tablist" aria-orientation="vertical">
+                    <button class="page-tab" role="tab" id="tab-overview" data-goto="overview" aria-controls="page-overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span class="nav-label">Overview</span></button>
+                    <button class="page-tab" role="tab" id="tab-experience" data-goto="experience" aria-controls="page-experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="nav-label">Experience</span></button>
+                    <button class="page-tab" role="tab" id="tab-projects" data-goto="projects" aria-controls="page-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5M2 12l10 5 10-5"></path></svg><span class="nav-label">Projects</span></button>
+                    <button class="page-tab" role="tab" id="tab-skills" data-goto="skills" aria-controls="page-skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path><circle cx="12" cy="12" r="3.5"></circle></svg><span class="nav-label">Skills</span></button>
+                    <button class="page-tab" role="tab" id="tab-credentials" data-goto="credentials" aria-controls="page-credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"></path></svg><span class="nav-label">Credentials</span></button>
+                    <button class="page-tab" role="tab" id="tab-contact" data-goto="contact" aria-controls="page-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><span class="nav-label">Contact</span></button>
+                </div>
+                <div class="nav-foot">
+                    <a class="nav-cta" href="#contact" data-goto="contact">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><span class="nav-label">Get in touch</span>
                     </a>
                 </div>
-                <p>&copy; <span id="currentYear"></span> Desmond Bature. Built with passion for data and technology.</p>
-            </div>
+            </nav>
+
+            <!-- Report canvas -->
+            <main class="canvas" id="canvas">
+
+                <!-- Page: Overview -->
+                <div class="page" id="page-overview" data-page="overview" role="tabpanel" aria-labelledby="tab-overview">
+                    <div class="page-grid">
+
+                        <section class="visual textbox span-12" aria-label="Profile">
+                            <div class="avatar" aria-hidden="true">DB</div>
+                            <div>
+                                <h1>Desmond Bature</h1>
+                                <p class="role"><span class="visually-hidden">Business Intelligence Analyst | Monitoring, Evaluation and Learning</span><span id="roleTyper" aria-hidden="true">Business Intelligence Analyst</span><span class="caret" aria-hidden="true"></span></p>
+                                <p>I turn programme data into decisions across international development. Today I run the analytics layer for <strong>Teach For All</strong>'s global network of 60+ partner organisations, building governed Power BI models over BigQuery, Salesforce and GA4. Before that, I led monitoring, evaluation and learning for USAID, FCDO, UNICEF and EC-funded programmes across seven Nigerian states.</p>
+                                <p class="textbox-meta"><span>Nigeria · Open to international relocation</span><span>This portfolio is a live report: click any chart to filter it.</span></p>
+                            </div>
+                            <div class="textbox-links">
+                                <a class="chip-link" href="#contact" data-goto="contact">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+                                    Contact me
+                                </a>
+                                <a class="chip-link" href="https://github.com/dbature" target="_blank" rel="noopener noreferrer">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>
+                                    GitHub
+                                </a>
+                            </div>
+                        </section>
+
+                        <section class="visual kpi span-3 loading" data-visual="kpi-years">
+                            <div class="skeleton"></div>
+                            <h2 class="visual-title">Experience</h2>
+                            <div class="visual-body">
+                                <div>
+                                    <div class="kpi-value" data-count="7">7</div>
+                                    <div class="kpi-label">Years in data, BI &amp; MEL</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="visual kpi span-3 loading" data-visual="kpi-projects">
+                            <div class="skeleton"></div>
+                            <h2 class="visual-title">Projects</h2>
+                            <div class="visual-body">
+                                <div>
+                                    <div class="kpi-value" id="kpiProjects">0</div>
+                                    <div class="kpi-label" id="kpiProjectsLabel">Delivered</div>
+                                </div>
+                                <svg class="kpi-spark" id="kpiSpark" viewBox="0 0 96 40" role="img" aria-label="Projects per year"></svg>
+                            </div>
+                        </section>
+
+                        <section class="visual kpi span-3 loading" data-visual="kpi-degree">
+                            <div class="skeleton"></div>
+                            <h2 class="visual-title">Education</h2>
+                            <div class="visual-body">
+                                <div>
+                                    <div class="kpi-value">MSc</div>
+                                    <div class="kpi-label">Data Analytics</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="visual kpi span-3 loading" data-visual="kpi-cert">
+                            <div class="skeleton"></div>
+                            <h2 class="visual-title">Certification</h2>
+                            <div class="visual-body">
+                                <div>
+                                    <div class="kpi-value">PL-300</div>
+                                    <div class="kpi-label">
+                                        <a href="https://learn.microsoft.com/api/credentials/share/en-us/DESMONDAMOSBATURE-2888/2D20BEFC3CA24A9E?sharingId" target="_blank" rel="noopener noreferrer">Power BI Data Analyst · Verify&nbsp;↗</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="visual span-12 loading" data-visual="timeline">
+                            <div class="skeleton"></div>
+                            <div class="timeline-head">
+                                <div>
+                                    <h2 class="visual-title">Career Timeline</h2>
+                                    <p class="visual-subtitle">Press play to replay my career month by month. Click a role for details.</p>
+                                </div>
+                                <div class="tl-controls">
+                                    <button type="button" class="tl-play" id="tlPlay" aria-label="Play timeline">
+                                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+                                        <span class="tl-play-text">Play my career</span>
+                                    </button>
+                                    <input type="range" class="tl-slider" id="tlSlider" min="0" max="95" value="95" aria-label="Timeline position">
+                                    <span class="tl-readout" id="tlReadout" aria-live="off"></span>
+                                </div>
+                            </div>
+                            <div class="visual-body" id="timelineChart"></div>
+                        </section>
+
+                        <section class="visual span-4 loading" data-visual="category" data-chart>
+                            <div class="skeleton"></div>
+                            <h2 class="visual-title">Projects by Category</h2>
+                            <div class="visual-body chart-height" id="categoryChart"></div>
+                        </section>
+
+                        <section class="visual span-4 loading" data-visual="tool" data-chart>
+                            <div class="skeleton"></div>
+                            <h2 class="visual-title">Projects by Tool</h2>
+                            <p class="visual-subtitle">Top 8 tools</p>
+                            <div class="visual-body chart-height" id="toolChart"></div>
+                        </section>
+
+                        <section class="visual span-4 wide-at-md loading" data-visual="year" data-chart>
+                            <div class="skeleton"></div>
+                            <h2 class="visual-title">Projects by Year</h2>
+                            <div class="visual-body chart-height" id="yearChart"></div>
+                        </section>
+
+                        <section class="visual span-12 loading" data-visual="table">
+                            <div class="skeleton"></div>
+                            <h2 class="visual-title">Projects</h2>
+                            <p class="visual-subtitle">Newest first. Pick a category to filter the whole report.</p>
+                            <div class="visual-body table-scroll" id="projectTable"></div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Remaining pages: built after the Overview is approved -->
+                <div class="page" id="page-experience" data-page="experience" role="tabpanel" aria-labelledby="tab-experience">
+                    <div class="page-grid" id="experienceGrid"></div>
+                </div>
+                <div class="page" id="page-projects" data-page="projects" role="tabpanel" aria-labelledby="tab-projects">
+                    <div class="page-grid" id="projectsGrid"></div>
+                    <div class="page-grid detail" id="projectDetail" hidden></div>
+                </div>
+                <div class="page" id="page-skills" data-page="skills" role="tabpanel" aria-labelledby="tab-skills">
+                    <div class="page-grid" id="skillsGrid"></div>
+                </div>
+                <div class="page" id="page-credentials" data-page="credentials" role="tabpanel" aria-labelledby="tab-credentials">
+                    <div class="page-grid" id="credentialsGrid"></div>
+                </div>
+                <div class="page" id="page-contact" data-page="contact" role="tabpanel" aria-labelledby="tab-contact">
+                    <div class="page-grid" id="contactGrid"></div>
+                </div>
+            </main>
+
+            <!-- Filters pane -->
+            <aside class="filters-pane" id="filtersPane" aria-label="Filters">
+                <div class="pane-header">
+                    <h2>Filters</h2>
+                    <button class="icon-btn pane-close" id="paneClose" aria-label="Close filters">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <div class="pane-body">
+                    <p class="selection-note" id="selectionNote" hidden></p>
+                    <p class="pane-section-label">Filters on all pages</p>
+                    <div id="filterCards"></div>
+                    <button class="clear-all" id="clearAll">Clear all filters</button>
+                </div>
+            </aside>
         </div>
-    </footer>
 
-    <!-- Scroll to Top Button -->
-    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 15l-6-6-6 6"/>
-        </svg>
-    </button>
 
-    <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="script.js"></script>
+    </div>
+
+    <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+    <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" hidden>
+        <div class="preview-head">
+            <h2 id="previewTitle">Report preview</h2>
+            <a class="preview-open" id="previewOpen" href="#" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+            <button type="button" class="vh-btn" id="previewClose" aria-label="Close preview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div class="preview-loading" aria-hidden="true"><span class="refresh-spinner"></span>Loading live Power BI report…</div>
+        <iframe id="previewFrame" title="Live Power BI report" src="about:blank" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="focus-backdrop" id="focusBackdrop" hidden></div>
+
+    <noscript>
+        <p style="padding:16px">This report needs JavaScript for its charts. Desmond Bature: Data Analyst &amp; Power BI Developer, MSc Data Analytics, Microsoft Certified Power BI Data Analyst (PL-300). <a href="https://github.com/dbature">GitHub</a> · <a href="mailto:desbature@gmail.com">Email</a></p>
+    </noscript>
+
+    <script src="js/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/report.js"></script>
 </body>
 </html>

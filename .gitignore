@@ -31,3 +31,6 @@ yarn-error.log*
 # Temporary files
 *.tmp
 *.temp
+
+# Private CV (contains contact details) - not published
+01_Desmond_Bature_CV_with_Projects.pdf
